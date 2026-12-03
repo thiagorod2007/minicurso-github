@@ -19,21 +19,6 @@ const bootMessages = [
   [92, 'checando responsividade...'],
   [100, 'interface pronta.']
 ];
-
-const bootTimer = setInterval(() => {
-  bootProgress += Math.floor(Math.random() * 9) + 5;
-  if (bootProgress >= 100) {
-    bootProgress = 100;
-    clearInterval(bootTimer);
-    enterBtn.classList.add('is-ready');
-    enterBtn.focus({ preventScroll: true });
-  }
-  const current = [...bootMessages].reverse().find(item => bootProgress >= item[0]);
-  bootFill.style.width = `${bootProgress}%`;
-  bootNote.textContent = current ? current[1] : bootMessages[0][1];
-  bootModule.textContent = `${String(Math.min(7, Math.max(1, Math.ceil(bootProgress / 15))).padStart(2, '0'))} / 07`;
-}, 140);
-
 function openCourse() {
   bootScreen.classList.add('is-hidden');
   siteShell.setAttribute('aria-hidden', 'false');
